@@ -3,7 +3,7 @@
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\NoteController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -35,7 +35,10 @@ Route::middleware('auth')->group(function () {
 
     // Define todo routes here
 
-
+    Route::resource('notes', NoteController::class);
+    Route::get('notes/filter/category', [NoteController::class, 'filterByCategory'])->name('notes.filter.category');
+    Route::get('notes/filter/status', [NoteController::class, 'filterByStatus'])->name('notes.filter.status');
+    Route::get('notes/search', [NoteController::class, 'search'])->name('notes.search');
 
 
     // Define todo category routes here

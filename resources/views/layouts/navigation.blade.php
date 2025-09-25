@@ -23,6 +23,17 @@
         </a>
     </li>
 
+    <li class="nav-item @if(request()->routeIs('notes.*')) active @endif">
+    <a href="{{ route('notes.index') }}">
+        <span class="icon">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.25 2.75H2.75C2.33579 2.75 2 3.08579 2 3.5V18.5C2 18.9142 2.33579 19.25 2.75 19.25H19.25C19.6642 19.25 20 18.9142 20 18.5V3.5C20 3.08579 19.6642 2.75 19.25 2.75ZM18.5 17.75H3.5V4.25H18.5V17.75ZM5.75 6.5H16.25V8H5.75V6.5ZM5.75 9.5H16.25V11H5.75V9.5ZM5.75 12.5H13.25V14H5.75V12.5Z"/>
+            </svg>
+        </span>
+        <span class="text">{{ __('Notes') }}</span>
+    </a>
+</li>
+
     <li class="nav-item @if(request()->routeIs('about')) active @endif">
         <a href="{{ route('about') }}">
             <span class="icon">
